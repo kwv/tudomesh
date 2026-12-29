@@ -46,9 +46,18 @@ func TestCalibrationDataConcurrentAccess(t *testing.T) {
 	close(stop)
 	wg.Wait()
 
+	// The last concurrent save may predate SetReference, so check only that it is intact.
 	loaded, err := LoadCalibration(path)
+	if err != nil || loaded == nil {
+		t.Fatalf("cache saved during concurrent access is unreadable: %v", err)
+	}
+
+	if err := SaveCalibration(path, cal); err != nil {
+		t.Fatalf("final save: %v", err)
+	}
+	loaded, err = LoadCalibration(path)
 	if err != nil || loaded == nil || loaded.Reference() != "ref" {
-		t.Fatalf("saved cache unreadable: %v %+v", err, loaded)
+		t.Fatalf("final save lost the reference: %v %+v", err, loaded)
 	}
 }
 
