@@ -23,4 +23,4 @@ make calibrate  # rebuild, clear the calibration cache, realign tudomesh-data/ a
 - Branch off `main` and open a PR on GitHub (`kwv/tudomesh`). The user reviews and merges; don't merge PRs yourself. CI only runs on PRs into `main`, so stacked PRs get CI after retargeting.
 - Lint and tests must pass before committing.
 - Use placeholder robot and room names (`robo7`, `TidyCalmPanda`, `Kitchen`) in code, tests, docs, commits and PRs, never names from `tudomesh-data/` or the real robots.
-- Release: push a single `vX.Y.Z` tag; `build-test-publish.yml` builds and publishes `kwv4/tudomesh:{version}` and `:latest`. GitHub sends no tag events when one push carries more than three tags, so never push tags in bulk.
+- Release: push a single `vX.Y.Z` tag; `build-test-publish.yml` builds and publishes `kwv4/tudomesh:{version}` and `:latest`. GitHub sends no tag events when one push carries more than three tags, so never push tags in bulk. Merging a Dependabot PR does this automatically: `auto-release.yml` tags `main` with the next patch version and starts the publish workflow.
