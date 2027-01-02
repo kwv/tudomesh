@@ -4,6 +4,10 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      go-modules:
+        patterns:
+          - "*"
   - package-ecosystem: "docker"
     directory: "/"
     schedule:
@@ -12,3 +16,6 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # "ci:" updates don't make a release.
+    commit-message:
+      prefix: "ci"
